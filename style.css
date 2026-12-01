@@ -308,3 +308,7 @@ section { border-top: 0; min-height: 60vh; }
 /* plain headline */
 .hero h1 { max-width: none; }
 .hero h1 span { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--accent); }
+
+/* keep each hero chip on one line (allow wrapping on small phones) */
+.meta span { white-space: nowrap; }
+@media (max-width: 560px) { .meta span { white-space: normal; } }
