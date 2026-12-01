@@ -9,6 +9,26 @@
     });
   });
 
+  // 3D tilt portrait
+  var pr = document.querySelector('.portrait');
+  if (pr && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var move = function (e) {
+      var r = pr.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      pr.style.setProperty('--ry', (x * 22).toFixed(2) + 'deg');
+      pr.style.setProperty('--rx', (-y * 22).toFixed(2) + 'deg');
+      pr.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(0) + '%');
+      pr.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(0) + '%');
+    };
+    pr.addEventListener('pointerenter', function () { pr.classList.add('tilting'); });
+    pr.addEventListener('pointermove', move);
+    pr.addEventListener('pointerleave', function () {
+      pr.classList.remove('tilting');
+      pr.style.setProperty('--rx', '0deg'); pr.style.setProperty('--ry', '0deg');
+    });
+  }
+
   // Simulated sensor trace
   var cv = document.getElementById('trace');
   if (!cv) return;
